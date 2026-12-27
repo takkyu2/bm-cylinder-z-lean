@@ -1,0 +1,158 @@
+Local verification 2026-12-27T06:35:45Z workspace=/home/kou/work/lean/bm-cylinder-z-lean/.lake/verify.ceS44O83
+JOBS=2 LEAN_NUM_THREADS=1 LEAN_IMPORT_WORKERS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+bubblewrap 0.12.0
+edbc45ca6d36a62a20856a62a2120ca62d736b00bf05327262d5c23acd18bf0a  /opt/palomar/bin/bwrap
+Fresh project build, dependency cache restored
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+Palomar tool fingerprints
+verify_submission 5671baebca65422b9d2d7f76f623aa7c7475f236ffd2d68d1eecef04a333cc9e
+submission_contract 264b7da57bd099b7cd4da15b580b32978671a60b8b396c60920f584176224cc3
+source_requirements 971950a45500ad8ba8c9061eb51716bc1c38f411ff877c447b6de527b23d2c6d
+con-ron v4.37.0-rc2 sha256=ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de
+Apache-2.0 sha256=cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+checkout files=107 bytes=413500 limit=524288000
+proof, configuration and script inputs=107 sha256=6ed9269048aac2a467213c069fa720ab8cb17b788fe059761915efe4a53c34c5
+Palomar source rules (local) {'schema_version': 1, 'module_required': True, 'maximum_lines': 10000, 'files_checked': 94}, maximum=468
+Challenge lines=468 bytes=19400
+Solution import closure=92 project modules, independent of Challenge
+matched statement texts=7 private specification slots=7
+proof source declarations with forbidden primitives or extra axioms=0
+formalization.yaml passes Palomar's mechanical metadata contract
+sources status=0 seconds=0.26 largest_child_maxrss_KiB=105720 sampled_tree_rss_KiB=200 sampled_simultaneous_lean=0 samples=1
+dependency Cli 50810f72af7618bee62fe9800dc26e806c188703
+dependency LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+dependency Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+dependency aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+dependency batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+dependency importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+dependency mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+dependency plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+dependency proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+Challenge source dependencies 2 {'source_count': 2, 'dependencies': [{'repository': 'leanprover-community/mathlib4', 'provenance': 'allowlisted'}], 'untrusted_sources': [], 'trust_level': 'high'}
+dependencies status=0 seconds=0.21 largest_child_maxrss_KiB=89044 sampled_tree_rss_KiB=184 sampled_simultaneous_lean=0 samples=1
+exact dimer contact, current, Ward moment and area normalization passed for 243 cases
+noncommuting half charges and exactly factored twists passed for 3 cases
+window autocorrelations passed for 281 shifts and winding sums for 10 widths
+odd circumference, vacuum, mixed charges and shared dimer sign checks passed
+finite status=0 seconds=0.11 largest_child_maxrss_KiB=13300 sampled_tree_rss_KiB=376 sampled_simultaneous_lean=0 samples=1
+✔ [18429/18437] Built CylinderZ.Contradiction (2.0s)
+✔ [18431/18437] Built CylinderZ.Interpolation (1.9s)
+✔ [18433/18437] Built CylinderZ.Optics (1.6s)
+✔ [18435/18437] Built Solution (1.6s)
+Build completed successfully (18437 jobs).
+build status=0 seconds=270.15 largest_child_maxrss_KiB=3148492 sampled_tree_rss_KiB=4169148 sampled_simultaneous_lean=1 samples=271
+Python 3.12.3
+Linux x86_64
+3827e135f720f66474ac218dc42b475d20bdee4a1213b29fbf181393e2c08889  Challenge.lean
+c07756609033434aed5b7aebda876bf0a38026e4c2e52f44c5a37c39464a479e  Solution.lean
+faa0562559752efb9ec30c20fcc1b7b386c3e62c67be45d7af5b1ed340a58e48  comparator.json
+0c88dfd3943fdb91d63977460b3ec42d7e4c5943231b7539c84bdfd0135bc12f  /home/kou/work/lean/bm-cylinder-z-lean/.lake/verify.ceS44O83/build.log
+axioms status=0 seconds=1.87 largest_child_maxrss_KiB=3729660 sampled_tree_rss_KiB=4340292 sampled_simultaneous_lean=1 samples=2
+CylinderZ.two_widths {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (Ω x y w : H) (z : ℂ) (m : ℕ) (η : ℝ)
+  (hη : 0 < η) (hn : ‖Ω‖ = 1) (hx : ‖x‖ = 1) (hz : ‖z‖ = 1) (hf : η ≤ ‖1 - z‖) (hy : inner ℂ Ω y = inner ℂ Ω x)
+  (hw : inner ℂ Ω w = inner ℂ Ω x) :
+  have e := ‖y - z ^ m • x‖;
+  have b := (e + ‖w - z ^ (m + 1) • x‖) / η;
+  ‖inner ℂ Ω x‖ ≤ b ∧ |‖inner ℂ x y - inner ℂ x Ω * inner ℂ Ω y‖ - 1| ≤ e + b ^ 2
+CylinderZ.uniform_kernel {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {R : ℕ} {J ρ : ℝ}
+  (A : CylinderZ.Sheet H 0 R J) (hu : A.Uniform ρ) :
+  A.UniformField ρ ∧
+    A.Longitudinal ρ ∧ ∀ (u : CylinderZ.Direction) (ν μ : ℝ), 0 < ν → ν ≤ μ → 0 ≤ A.F ρ ν u ∧ A.F ρ ν u ≤ A.F ρ μ u
+CylinderZ.density_transfer (W : CylinderZ.World) (Z : CylinderZ.Control W) :
+  (∃ C, 0 ≤ C ∧ ∀ (x : CylinderZ.Site) (s : ℝ), 0 < s → ‖(W.A.K.P s) (W.A.v W.ρ x)‖ ≤ C * s ^ 2) ∧
+    ∀ (x : CylinderZ.Site), (W.A.K.P 0) (W.A.v W.ρ x) = 0
+CylinderZ.filtered_fourth (W : CylinderZ.World) (Z : CylinderZ.Control W) (a c : ℝ) (ha : 0 ≤ a) (hc : 0 < c) :
+  ∃ B,
+    0 ≤ B ∧
+      ∀ᶠ (i : ℕ) in Filter.atTop,
+        ∀ (D : Finset CylinderZ.Site) (f : CylinderZ.Site → ℝ),
+          ∑ x ∈ D, |f x| ≤ a * ↑(W.L i) ^ 2 →
+            have A := W.B i;
+            have Y := A.K.blur (c * ↑(W.L i)) 6 (∑ x ∈ D, f x • A.density W.ρ x);
+            (A.K.ev (Y ^ 4)).re ≤ B
+CylinderZ.upper_from_density {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {R : ℕ}
+  {J ρ : ℝ} (A : CylinderZ.Sheet H 0 R J) (hu : A.Uniform ρ) (C : ℝ) (hc : 0 ≤ C)
+  (hl : ∀ (x : CylinderZ.Site) (s : ℝ), 0 < s → ‖(A.K.P s) (A.v ρ x)‖ ≤ C * s ^ 2) :
+  CylinderZ.BM3 (A.F ρ) ∧
+    ∀ (u : CylinderZ.Direction), ∃ B, 0 < B ∧ ∀ (ν : ℝ), 0 < ν → ν ≤ 1 → 0 ≤ A.F ρ ν u ∧ A.F ρ ν u ≤ B * ν
+CylinderZ.cofinal_trace (W : CylinderZ.World) (Z : CylinderZ.Rules W) :
+  ∃ c, 0 < c ∧ ∀ᶠ (i : ℕ) in Filter.atTop, c ≤ ↑(W.L i) * CylinderZ.traceF (W.A.F W.ρ) (↑(W.L i))⁻¹
+CylinderZ.theorem_Z (W : CylinderZ.World) (Z : CylinderZ.Rules W) :
+  W.A.UniformField W.ρ ∧
+    W.A.Longitudinal W.ρ ∧
+      CylinderZ.BM3 (W.A.F W.ρ) ∧
+        CylinderZ.LinearBounds (CylinderZ.traceF (W.A.F W.ρ)) ∧
+          (CylinderZ.EqualAxes (W.A.F W.ρ) →
+            (∀ (u : CylinderZ.Direction),
+                u = CylinderZ.axis ∨ u = CylinderZ.north → CylinderZ.LinearBounds fun ν => W.A.F W.ρ ν u) ∧
+              CylinderZ.BM4 (W.A.F W.ρ))
+'CylinderZ.two_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.ShortRange.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Energy.Orbit.vac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Energy.Orbit.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Energy.Soft.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.localize_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Control.plane_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Low.no_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Energy.spectral_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Uniform.ward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.corr_rapid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Low.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Energy.ward_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Uniform.longitudinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Regular.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Low.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Low.bm3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Rapid.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Low.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.World.Compressed.fourth_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.transfer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Rules.detected_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Wrap.strip_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Collar.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Wrap.factor_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Collar.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.World.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Rules.no_silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Rules.on_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.World.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Rules.all_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Rules.trace_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.bm4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Rules.optical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.center_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.density_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.entry_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Sheet.Uniform.uniformField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.World.Contiguous.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Rules.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.Rules.bands_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.uniform_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.density_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.filtered_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.upper_from_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.cofinal_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CylinderZ.theorem_Z' depends on axioms: [propext, Classical.choice, Quot.sound]
+#check verified types=7
+#print axioms checked=48 standard whitelist only, sha256=f36325811bef4fb009c7d118371436a92b392e9750168198d76fa8bd8980b3f1
+VM-only external kernel configuration {'con-ron': ['/opt/palomar/bin/con-ron', '--jobs=2', '--verified']}
+Resolving dependencies
+Building Challenge
+Build completed successfully (18252 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CylinderZ.two_widths, CylinderZ.uniform_kernel, CylinderZ.density_transfer, CylinderZ.filtered_fourth, CylinderZ.upper_from_density, CylinderZ.cofinal_trace, CylinderZ.theorem_Z, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (18434 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, CylinderZ.two_widths, CylinderZ.uniform_kernel, CylinderZ.density_transfer, CylinderZ.filtered_fourth, CylinderZ.upper_from_density, CylinderZ.cofinal_trace, CylinderZ.theorem_Z, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: accepted 58117 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+comparator status=0 seconds=132.65 largest_child_maxrss_KiB=933864 sampled_tree_rss_KiB=7209320 sampled_simultaneous_lean=0 samples=133
+con-ron first_to_last_s=10.01 sampled_rss_KiB=457460 samples=11
+leanchecker first_to_last_s=73.05 sampled_rss_KiB=791756 samples=74
+leanexport first_to_last_s=26.02 sampled_rss_KiB=7093184 samples=22
+Local verification passed 2026-12-27T06:42:30Z total_seconds=405

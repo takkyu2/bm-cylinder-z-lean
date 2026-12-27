@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CylinderZ.two_widths",
+    "CylinderZ.uniform_kernel",
+    "CylinderZ.density_transfer",
+    "CylinderZ.filtered_fourth",
+    "CylinderZ.upper_from_density",
+    "CylinderZ.cofinal_trace",
+    "CylinderZ.theorem_Z"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
